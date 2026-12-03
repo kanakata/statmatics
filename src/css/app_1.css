@@ -1,0 +1,437 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+    'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+:root {
+  --bg-pri: white;
+  --bg-sec: lightblue;
+  --accent: #6366f1;
+  --txt-pri: black;
+  --txt-sec: white;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --navy: #0a1628;
+  --navy-light: #122040;
+  --navy-mid: #1c3461;
+  --amber: #f5a623;
+  --amber-light: #ffc84a;
+  --amber-dim: #c47d10;
+  --green: #00c896;
+  --green-dim: #00976f;
+  --red: #ff4d6a;
+  --sky: #4da8da;
+  --white: #ffffff;
+  --off-white: #f4f6fb;
+  --grey-100: #eef1f8;
+  --grey-300: #c8d0e0;
+  --grey-500: #8a95aa;
+  --grey-700: #4a5568;
+  --text: #1a2540;
+  --text-light: #6b7a99;
+  --border: rgba(200, 208, 224, 0.6);
+  --shadow-sm: 0 2px 8px rgba(10, 22, 40, 0.08);
+  --shadow-md: 0 8px 32px rgba(10, 22, 40, 0.14);
+  --shadow-lg: 0 20px 60px rgba(10, 22, 40, 0.2);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body.dark {
+  --bg-pri: #0f172a;
+  --bg-sec: var(--navy);
+  --txt-pri: #f1f5f9;
+  --txt-sec: #94a3b8;
+  --accent: #818cf8;
+  --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+}
+
+body {
+  background: var(--bg-pri);
+  color: var(--txt-pri);
+}
+
+nav {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  padding: 10px;
+  align-items: center;
+  justify-content: space-between;
+  & h1 {
+    font-size: 25px;
+    & span {
+      color: rgb(66, 150, 178);
+    }
+  }
+  & .links {
+    display: flex;
+    gap: 10px;
+    & a, button {
+      font-size: 18px;
+      text-transform: capitalize;
+      text-decoration: none;
+      width: 150px;
+      height: 35px;
+      background: lightblue;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 2px solid black;
+      border-left: 2px solid black;
+      border-bottom: 2px solid rgb(105, 91, 91);
+      border-right: 2px solid rgb(105, 91, 91);
+      box-shadow: var(--shadow);
+      color: black;
+      cursor: pointer;
+    }
+  }
+}
+
+header {
+  width: 100%;
+  padding: 30px;
+  & h1 {
+    font-size: 25px;
+    & span {
+      color: rgb(66, 150, 178);
+      font-family: 'broadway';
+    }
+  }
+  & p {
+    font-size: 20px;
+    padding: 10px 0px;
+  }
+}
+
+.app, .graph {
+  width: 100%;
+  padding: 10px;
+  & .links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    & .link {
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid black;
+      background: lightblue;
+      position: relative;
+      & a {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        text-decoration: none;
+        color: black;
+        font-size: 20px;
+        font-family: monospace;
+      }
+      & .select-me {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translate(0%, -50%);
+        height: 80%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0px 10px;
+        background: white;
+        border: 1px solid black;
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+.standard-calculator {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  padding: 2px;
+  & main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    & .display {
+      position: relative;
+      width: 100%;
+      height: 30%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 10px;
+      & .meta {
+        font-size: 18px;
+        color: var(--txt-pri);
+        text-transform: capitalize;
+      }
+      & .expression-display, .result-display {
+        height: 50%;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 0px 10px 10px 10px;
+        background: var(--bg-sec);
+        box-shadow: var(--shadow);
+        & #expression, .result {
+          font-size: 20px;
+          color: var(--txt-pri);
+        }
+      }
+    
+    }
+    & .inputs {
+      width: 100%;
+      height: 70%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      & .input {
+        height: 14%;
+        width: 24%;
+        background: var(--bg-sec);
+        box-shadow: var(--shadow);
+        color: var(--txt-pri);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+        & img {
+          height: 30%;
+          width: 20px;
+        }
+      }
+      & .input:hover {
+        background: var(--grey-500);
+        font-size: 22px;
+        & img {
+          height: 35%;
+          width: 25px;
+        }
+      }
+      & .input.num {
+        background: var(--navy);
+        color: var(--txt-sec);
+      }
+      & .input.num:hover {
+        background: var(--green);
+        color: white;
+        font-size: 22px;
+      }
+    }
+  }
+}
+
+.plot {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  & .graph {
+    width: 70%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    & #canvas {
+      border: 1px solid black;
+    }
+  }
+  & .data {
+    width: 30%;
+    padding: 10px 10px 10px 0px;
+    font-family: calibri;
+    & h1 {
+      text-decoration: underline;
+    }
+    & ol {
+      padding-left: 20px;
+      & li {
+        font-size: 18px;
+      }
+    }
+    & button {
+      margin-bottom: 4px;
+      width: 100%;
+      height: 40px;
+      background-color: lightblue;
+    }
+  }
+}
+
+.data-form {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  backdrop-filter: blur(10px);
+  transform: translate(-50%, -50%);
+  min-width: 500px;
+  max-height: 500px;
+  overflow-y: scroll;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  border: 1px solid black;
+  gap: 10px;
+  & label {
+    display: flex;
+    align-items: center;
+    width: 100;
+    gap: 10px;
+  }
+  & input {
+    height: 40px;
+    width: 100%;
+  }
+  & input[type='color'] {
+    width: 50px;
+    padding: 0px;
+  }
+  & button {
+    height: 40px;
+    background-color: lightblue;
+    cursor: pointer;
+  }
+}
+
+.number-converter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  & .input {
+    width: 48%;
+    flex-shrink: 0;
+    border: 1px solid lightblue;
+    box-shadow: var(--shadow);
+    padding: 10px;
+    & input,
+    button {
+      height: 40px;
+      font-size: 15px;
+    }
+    & button {
+      padding: 0px 10px;
+      background: lightblue;
+    }
+  }
+}
+
+.dialog {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  & button {
+    width: 300px;
+    height: 40px;
+    background-color: lightblue;
+  }
+  & .close {
+    color: red;
+  }
+}
+
+#ungrouped-length {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border: 2px solid black;
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  & form {
+    background: white;
+    border: 1px solid black;
+    & button {
+      height: 40px;
+      background-color: lightblue;
+    }
+    & input {
+      height: 40px;
+    }
+  }
+}
+
+@media (max-width: 950px) {
+  .standard-calculator {
+    & main {
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      & .display {
+        height: 40%;
+        & .result-display {
+          & .result {
+            font-size: 20px;
+          }
+        }
+      }
+      & .inputs {
+        width: 100%;
+        height: 60%;
+        & .input {
+          width: 22%;
+          height: 60px;
+        }
+      }
+    }
+    & aside {
+      display: none;
+    }
+  }
+  main {
+    flex-direction: column;
+    margin: 5px auto;
+    height: auto;
+    width: 100%;
+    & .graph {
+      width: 100%;
+      height: 50vh;
+    }
+    & .data {
+      width: 100%;
+      height: auto;
+      padding: 10px;
+    }
+  }
+}
